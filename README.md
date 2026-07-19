@@ -1,8 +1,8 @@
 # Pre Capstone Project 3 — Local Taxi Data Pipeline
 
-##Deskripsi Project
+## 1. Deskripsi Project
 
-Project ini merupakan pipeline data lokal end-to-end untuk mengolah dataset NYC Taxi menggunakan Python, Apache Airflow, Apache Spark atau PySpark, PostgreSQL, Docker, Docker Compose, SQL, dan Local Data Lake.
+Project ini merupakan pre capstopne 3 Data Engineer Purwadikha. Untuk mengolah dataset Taxi menggunakan Python, Apache Airflow, PySpark, PostgreSQL, Docker, Docker Compose, SQL, dan Local Data Lake.
 
 Pipeline dibangun untuk menjalankan alur berikut:
 
@@ -21,15 +21,15 @@ Orchestrated by Apache Airflow
 ```
 ---
 
-## Cara Menjalankan Keseluruhan Project
+## 2. Cara Menjalankan Keseluruhan Project
 
 1. Buka Visual Studio Code, lalu buka terminal di Visual Studio Code nya
 
 2. Clone Repository
     
     ```bash
-    git clone https://github.com/jonathansionk/capstone2_taxi_data_pipeline
-    cd capstone2_taxi_data_pipeline
+    git clone https://github.com/jonathansionk/pre_capstone3_taxi_data_pipeline_airflow
+    cd pre_capstone3_taxi_data_pipeline_airflow
 
 3. Pastikan Docker Aktif
     Buka Docker Desktop
@@ -104,7 +104,7 @@ build_gold_views
 ```
 ---
 
-## 4. Struktur Folder
+## 3. Struktur Folder
 
 ```text
 03.PROJECT PRE CAPSTONE 3/
@@ -143,7 +143,7 @@ build_gold_views
 └── requirements.txt
 ```
 
-### Penjelasan folder dan file
+## 4. Penjelasan folder dan file
 
 #### `dags/taxi_pipeline_dag.py`
 
@@ -254,9 +254,7 @@ Gold Layer
 
 ### 1. `bronze.raw_yellow_tripdata`
 
-Tabel ini menyimpan seluruh data mentah perjalanan NYC Taxi yang berasal dari file Parquet.
-
-Data pada tabel ini masih mengikuti struktur dataset sumber dan belum melalui proses cleansing atau transformasi bisnis. Tabel ini menjadi sumber utama untuk proses transformasi menggunakan Apache Spark.
+Tabel ini menyimpan seluruh data mentah perjalanan NYC Taxi yang berasal dari file Parquet. Data pada tabel ini masih mengikuti struktur dataset sumber dan belum melalui proses cleansing atau transformasi bisnis. Tabel ini menjadi sumber utama untuk proses transformasi menggunakan Apache Spark.
 
 ---
 
