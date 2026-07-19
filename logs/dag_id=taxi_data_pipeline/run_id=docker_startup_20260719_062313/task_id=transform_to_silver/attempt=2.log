@@ -1,0 +1,464 @@
+[2026-07-19T06:27:28.762+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-07-19T06:27:28.790+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: taxi_data_pipeline.transform_to_silver docker_startup_20260719_062313 [queued]>
+[2026-07-19T06:27:28.804+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: taxi_data_pipeline.transform_to_silver docker_startup_20260719_062313 [queued]>
+[2026-07-19T06:27:28.806+0000] {taskinstance.py:2867} INFO - Starting attempt 2 of 2
+[2026-07-19T06:27:28.823+0000] {taskinstance.py:2890} INFO - Executing <Task(DockerOperator): transform_to_silver> on 2026-07-19 06:23:16+00:00
+[2026-07-19T06:27:28.832+0000] {standard_task_runner.py:72} INFO - Started process 446 to run task
+[2026-07-19T06:27:28.836+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'taxi_data_pipeline', 'transform_to_silver', 'docker_startup_20260719_062313', '--job-id', '12', '--raw', '--subdir', 'DAGS_FOLDER/taxi_pipeline_dag.py', '--cfg-path', '/tmp/tmpdi2li9ir']
+[2026-07-19T06:27:28.847+0000] {standard_task_runner.py:105} INFO - Job 12: Subtask transform_to_silver
+[2026-07-19T06:27:28.956+0000] {task_command.py:467} INFO - Running <TaskInstance: taxi_data_pipeline.transform_to_silver docker_startup_20260719_062313 [running]> on host 3f836e53960e
+[2026-07-19T06:27:29.140+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='taxi_data_pipeline' AIRFLOW_CTX_TASK_ID='transform_to_silver' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T06:23:16+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='docker_startup_20260719_062313'
+[2026-07-19T06:27:29.148+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-07-19T06:27:29.345+0000] {docker.py:367} INFO - Starting docker container from image taxi-spark:latest
+[2026-07-19T06:27:30.406+0000] {docker.py:438} INFO - WARNING: Using incubator modules: jdk.incubator.vector
+[2026-07-19T06:27:33.170+0000] {docker.py:438} INFO - :: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+[2026-07-19T06:27:33.318+0000] {docker.py:438} INFO - Ivy Default Cache set to: /opt/spark/work-dir/.ivy2/cache
+[2026-07-19T06:27:33.320+0000] {docker.py:438} INFO - The jars for the packages stored in: /opt/spark/work-dir/.ivy2/jars
+[2026-07-19T06:27:33.329+0000] {docker.py:438} INFO - org.postgresql#postgresql added as a dependency
+[2026-07-19T06:27:33.331+0000] {docker.py:438} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-d61402b3-97a3-4ad0-9696-5225a810f21e;1.0
+[2026-07-19T06:27:33.333+0000] {docker.py:438} INFO - 	confs: [default]
+[2026-07-19T06:27:33.562+0000] {docker.py:438} INFO - found org.postgresql#postgresql;42.7.7 in central
+[2026-07-19T06:27:33.611+0000] {docker.py:438} INFO - found org.checkerframework#checker-qual;3.49.3 in central
+[2026-07-19T06:27:33.680+0000] {docker.py:438} INFO - :: resolution report :: resolve 320ms :: artifacts dl 21ms
+[2026-07-19T06:27:33.682+0000] {docker.py:438} INFO - :: modules in use:
+[2026-07-19T06:27:33.688+0000] {docker.py:438} INFO - org.checkerframework#checker-qual;3.49.3 from central in [default]
+[2026-07-19T06:27:33.691+0000] {docker.py:438} INFO - org.postgresql#postgresql;42.7.7 from central in [default]
+[2026-07-19T06:27:33.694+0000] {docker.py:438} INFO - ---------------------------------------------------------------------
+[2026-07-19T06:27:33.696+0000] {docker.py:438} INFO - |                  |            modules            ||   artifacts   |
+[2026-07-19T06:27:33.698+0000] {docker.py:438} INFO - |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+[2026-07-19T06:27:33.701+0000] {docker.py:438} INFO - 	---------------------------------------------------------------------
+[2026-07-19T06:27:33.703+0000] {docker.py:438} INFO - 	|      default     |   2   |   0   |   0   |   0   ||   2   |   0   |
+[2026-07-19T06:27:33.705+0000] {docker.py:438} INFO - 	---------------------------------------------------------------------
+[2026-07-19T06:27:33.708+0000] {docker.py:438} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-d61402b3-97a3-4ad0-9696-5225a810f21e
+[2026-07-19T06:27:33.711+0000] {docker.py:438} INFO - 	confs: [default]
+[2026-07-19T06:27:33.718+0000] {docker.py:438} INFO - 0 artifacts copied, 2 already retrieved (0kB/30ms)
+[2026-07-19T06:27:34.229+0000] {docker.py:438} INFO - 26/07/19 06:27:34 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-07-19T06:27:35.571+0000] {docker.py:438} INFO - Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+[2026-07-19T06:27:35.587+0000] {docker.py:438} INFO - 26/07/19 06:27:35 INFO SparkContext: Running Spark version 4.0.1
+[2026-07-19T06:27:35.592+0000] {docker.py:438} INFO - 26/07/19 06:27:35 INFO SparkContext: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+[2026-07-19T06:27:35.596+0000] {docker.py:438} INFO - 26/07/19 06:27:35 INFO SparkContext: Java version 17.0.16
+[2026-07-19T06:27:35.656+0000] {docker.py:438} INFO - 26/07/19 06:27:35 INFO ResourceUtils: ==============================================================
+[2026-07-19T06:27:35.657+0000] {docker.py:438} INFO - 26/07/19 06:27:35 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-07-19T06:27:35.659+0000] {docker.py:438} INFO - 26/07/19 06:27:35 INFO ResourceUtils: ==============================================================
+[2026-07-19T06:27:35.660+0000] {docker.py:438} INFO - 26/07/19 06:27:35 INFO SparkContext: Submitted application: TaxiPySparkTransformation
+[2026-07-19T06:27:35.696+0000] {docker.py:438} INFO - 26/07/19 06:27:35 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-07-19T06:27:35.705+0000] {docker.py:438} INFO - 26/07/19 06:27:35 INFO ResourceProfile: Limiting resource is cpu
+[2026-07-19T06:27:35.708+0000] {docker.py:438} INFO - 26/07/19 06:27:35 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-07-19T06:27:35.786+0000] {docker.py:438} INFO - 26/07/19 06:27:35 INFO SecurityManager: Changing view acls to: root
+[2026-07-19T06:27:35.789+0000] {docker.py:438} INFO - 26/07/19 06:27:35 INFO SecurityManager: Changing modify acls to: root
+[2026-07-19T06:27:35.790+0000] {docker.py:438} INFO - 26/07/19 06:27:35 INFO SecurityManager: Changing view acls groups to: root
+[2026-07-19T06:27:35.792+0000] {docker.py:438} INFO - 26/07/19 06:27:35 INFO SecurityManager: Changing modify acls groups to: root
+[2026-07-19T06:27:35.799+0000] {docker.py:438} INFO - 26/07/19 06:27:35 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY; RPC SSL disabled
+[2026-07-19T06:27:36.129+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO Utils: Successfully started service 'sparkDriver' on port 45739.
+[2026-07-19T06:27:36.161+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO SparkEnv: Registering MapOutputTracker
+[2026-07-19T06:27:36.181+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO SparkEnv: Registering BlockManagerMaster
+[2026-07-19T06:27:36.201+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-07-19T06:27:36.203+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-07-19T06:27:36.209+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-07-19T06:27:36.235+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-2f468654-f52a-4620-8738-5093f8db226a
+[2026-07-19T06:27:36.261+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-07-19T06:27:36.483+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+[2026-07-19T06:27:36.611+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+[2026-07-19T06:27:36.672+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO SparkContext: Added JAR file:///opt/spark/work-dir/.ivy2/jars/org.postgresql_postgresql-42.7.7.jar at spark://662470a431d4:45739/jars/org.postgresql_postgresql-42.7.7.jar with timestamp 1784442455550
+[2026-07-19T06:27:36.676+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO SparkContext: Added JAR file:///opt/spark/work-dir/.ivy2/jars/org.checkerframework_checker-qual-3.49.3.jar at spark://662470a431d4:45739/jars/org.checkerframework_checker-qual-3.49.3.jar with timestamp 1784442455550
+[2026-07-19T06:27:36.681+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO SparkContext: Added file file:///opt/spark/work-dir/.ivy2/jars/org.postgresql_postgresql-42.7.7.jar at file:///opt/spark/work-dir/.ivy2/jars/org.postgresql_postgresql-42.7.7.jar with timestamp 1784442455550
+[2026-07-19T06:27:36.686+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO Utils: Copying /opt/spark/work-dir/.ivy2/jars/org.postgresql_postgresql-42.7.7.jar to /tmp/spark-dd1f53b6-9289-4d90-8238-5d97837b345a/userFiles-4299e704-7f0f-4139-837f-790c17d6243a/org.postgresql_postgresql-42.7.7.jar
+[2026-07-19T06:27:36.703+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO SparkContext: Added file file:///opt/spark/work-dir/.ivy2/jars/org.checkerframework_checker-qual-3.49.3.jar at file:///opt/spark/work-dir/.ivy2/jars/org.checkerframework_checker-qual-3.49.3.jar with timestamp 1784442455550
+[2026-07-19T06:27:36.705+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO Utils: Copying /opt/spark/work-dir/.ivy2/jars/org.checkerframework_checker-qual-3.49.3.jar to /tmp/spark-dd1f53b6-9289-4d90-8238-5d97837b345a/userFiles-4299e704-7f0f-4139-837f-790c17d6243a/org.checkerframework_checker-qual-3.49.3.jar
+[2026-07-19T06:27:36.744+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO SecurityManager: Changing view acls to: root
+[2026-07-19T06:27:36.747+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO SecurityManager: Changing modify acls to: root
+[2026-07-19T06:27:36.751+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO SecurityManager: Changing view acls groups to: root
+[2026-07-19T06:27:36.753+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO SecurityManager: Changing modify acls groups to: root
+[2026-07-19T06:27:36.755+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY; RPC SSL disabled
+[2026-07-19T06:27:36.956+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO Executor: Starting executor ID driver on host 662470a431d4
+[2026-07-19T06:27:36.958+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO Executor: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+[2026-07-19T06:27:36.959+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO Executor: Java version 17.0.16
+[2026-07-19T06:27:36.972+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+[2026-07-19T06:27:36.974+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@3bb28e3b for default.
+[2026-07-19T06:27:36.991+0000] {docker.py:438} INFO - 26/07/19 06:27:36 INFO Executor: Fetching file:///opt/spark/work-dir/.ivy2/jars/org.postgresql_postgresql-42.7.7.jar with timestamp 1784442455550
+[2026-07-19T06:27:37.016+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO Utils: /opt/spark/work-dir/.ivy2/jars/org.postgresql_postgresql-42.7.7.jar has been previously copied to /tmp/spark-dd1f53b6-9289-4d90-8238-5d97837b345a/userFiles-4299e704-7f0f-4139-837f-790c17d6243a/org.postgresql_postgresql-42.7.7.jar
+[2026-07-19T06:27:37.022+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO Executor: Fetching file:///opt/spark/work-dir/.ivy2/jars/org.checkerframework_checker-qual-3.49.3.jar with timestamp 1784442455550
+[2026-07-19T06:27:37.024+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO Utils: /opt/spark/work-dir/.ivy2/jars/org.checkerframework_checker-qual-3.49.3.jar has been previously copied to /tmp/spark-dd1f53b6-9289-4d90-8238-5d97837b345a/userFiles-4299e704-7f0f-4139-837f-790c17d6243a/org.checkerframework_checker-qual-3.49.3.jar
+[2026-07-19T06:27:37.028+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO Executor: Fetching spark://662470a431d4:45739/jars/org.checkerframework_checker-qual-3.49.3.jar with timestamp 1784442455550
+[2026-07-19T06:27:37.071+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO TransportClientFactory: Successfully created connection to 662470a431d4/172.30.0.6:45739 after 30 ms (0 ms spent in bootstraps)
+[2026-07-19T06:27:37.078+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO Utils: Fetching spark://662470a431d4:45739/jars/org.checkerframework_checker-qual-3.49.3.jar to /tmp/spark-dd1f53b6-9289-4d90-8238-5d97837b345a/userFiles-4299e704-7f0f-4139-837f-790c17d6243a/fetchFileTemp12323996897892171249.tmp
+[2026-07-19T06:27:37.103+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO Utils: /tmp/spark-dd1f53b6-9289-4d90-8238-5d97837b345a/userFiles-4299e704-7f0f-4139-837f-790c17d6243a/fetchFileTemp12323996897892171249.tmp has been previously copied to /tmp/spark-dd1f53b6-9289-4d90-8238-5d97837b345a/userFiles-4299e704-7f0f-4139-837f-790c17d6243a/org.checkerframework_checker-qual-3.49.3.jar
+[2026-07-19T06:27:37.120+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO Executor: Adding file:/tmp/spark-dd1f53b6-9289-4d90-8238-5d97837b345a/userFiles-4299e704-7f0f-4139-837f-790c17d6243a/org.checkerframework_checker-qual-3.49.3.jar to class loader default
+[2026-07-19T06:27:37.123+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO Executor: Fetching spark://662470a431d4:45739/jars/org.postgresql_postgresql-42.7.7.jar with timestamp 1784442455550
+[2026-07-19T06:27:37.126+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO Utils: Fetching spark://662470a431d4:45739/jars/org.postgresql_postgresql-42.7.7.jar to /tmp/spark-dd1f53b6-9289-4d90-8238-5d97837b345a/userFiles-4299e704-7f0f-4139-837f-790c17d6243a/fetchFileTemp16365641582231542203.tmp
+[2026-07-19T06:27:37.136+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO Utils: /tmp/spark-dd1f53b6-9289-4d90-8238-5d97837b345a/userFiles-4299e704-7f0f-4139-837f-790c17d6243a/fetchFileTemp16365641582231542203.tmp has been previously copied to /tmp/spark-dd1f53b6-9289-4d90-8238-5d97837b345a/userFiles-4299e704-7f0f-4139-837f-790c17d6243a/org.postgresql_postgresql-42.7.7.jar
+[2026-07-19T06:27:37.142+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO Executor: Adding file:/tmp/spark-dd1f53b6-9289-4d90-8238-5d97837b345a/userFiles-4299e704-7f0f-4139-837f-790c17d6243a/org.postgresql_postgresql-42.7.7.jar to class loader default
+[2026-07-19T06:27:37.152+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 40325.
+[2026-07-19T06:27:37.154+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO NettyBlockTransferService: Server created on 662470a431d4:40325
+[2026-07-19T06:27:37.156+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-07-19T06:27:37.168+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 662470a431d4, 40325, None)
+[2026-07-19T06:27:37.175+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO BlockManagerMasterEndpoint: Registering block manager 662470a431d4:40325 with 1663.2 MiB RAM, BlockManagerId(driver, 662470a431d4, 40325, None)
+[2026-07-19T06:27:37.180+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 662470a431d4, 40325, None)
+[2026-07-19T06:27:37.184+0000] {docker.py:438} INFO - 26/07/19 06:27:37 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 662470a431d4, 40325, None)
+[2026-07-19T06:27:40.031+0000] {docker.py:438} INFO - Reading Bronze Data From PostgreSql...
+[2026-07-19T06:27:40.041+0000] {docker.py:438} INFO - 26/07/19 06:27:40 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+[2026-07-19T06:27:40.044+0000] {docker.py:438} INFO - 26/07/19 06:27:40 INFO SharedState: Warehouse path is 'file:/app/spark-warehouse'.
+[2026-07-19T06:27:42.721+0000] {docker.py:438} INFO - Writing Silver tables to PostgreSQL...
+[2026-07-19T06:27:43.096+0000] {docker.py:438} INFO - 26/07/19 06:27:43 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[2026-07-19T06:27:43.266+0000] {docker.py:438} INFO - Silver Transformation failed:
+[2026-07-19T06:27:43.314+0000] {docker.py:438} INFO - An error occurred while calling o359.save.
+[2026-07-19T06:27:43.316+0000] {docker.py:438} INFO - : org.postgresql.util.PSQLException: ERROR: cannot drop table silver.yellow_tripdata because other objects depend on it
+[2026-07-19T06:27:43.317+0000] {docker.py:438} INFO -   Detail: view gold.vw_payment_summary depends on table silver.yellow_tripdata
+[2026-07-19T06:27:43.318+0000] {docker.py:438} INFO - view gold.vw_route_performance depends on table silver.yellow_tripdata
+[2026-07-19T06:27:43.320+0000] {docker.py:438} INFO - view gold.vw_daily_revenue depends on table silver.yellow_tripdata
+[2026-07-19T06:27:43.324+0000] {docker.py:438} INFO -   Hint: Use DROP ... CASCADE to drop the dependent objects too.
+[2026-07-19T06:27:43.326+0000] {docker.py:438} INFO - 	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2734)
+[2026-07-19T06:27:43.327+0000] {docker.py:438} INFO - 	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+[2026-07-19T06:27:43.329+0000] {docker.py:438} INFO - 	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+[2026-07-19T06:27:43.331+0000] {docker.py:438} INFO - 	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:518)
+[2026-07-19T06:27:43.333+0000] {docker.py:438} INFO - 	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+[2026-07-19T06:27:43.335+0000] {docker.py:438} INFO - 	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:357)
+[2026-07-19T06:27:43.336+0000] {docker.py:438} INFO - 	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:342)
+[2026-07-19T06:27:43.338+0000] {docker.py:438} INFO - 	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:318)
+[2026-07-19T06:27:43.339+0000] {docker.py:438} INFO - 	at org.postgresql.jdbc.PgStatement.executeUpdate(PgStatement.java:291)
+[2026-07-19T06:27:43.341+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.jdbc.JdbcUtils$.executeStatement(JdbcUtils.scala:1187)
+[2026-07-19T06:27:43.342+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.jdbc.JdbcUtils$.dropTable(JdbcUtils.scala:86)
+[2026-07-19T06:27:43.344+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.jdbc.JdbcRelationProvider.createRelation(JdbcRelationProvider.scala:64)
+[2026-07-19T06:27:43.345+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.SaveIntoDataSourceCommand.run(SaveIntoDataSourceCommand.scala:55)
+[2026-07-19T06:27:43.347+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult$lzycompute(commands.scala:79)
+[2026-07-19T06:27:43.348+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult(commands.scala:77)
+[2026-07-19T06:27:43.349+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.command.ExecutedCommandExec.executeCollect(commands.scala:88)
+[2026-07-19T06:27:43.351+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.$anonfun$eagerlyExecuteCommands$2(QueryExecution.scala:155)
+[2026-07-19T06:27:43.352+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:163)
+[2026-07-19T06:27:43.354+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:272)
+[2026-07-19T06:27:43.355+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:125)
+[2026-07-19T06:27:43.357+0000] {docker.py:438} INFO - 	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+[2026-07-19T06:27:43.358+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+[2026-07-19T06:27:43.359+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+[2026-07-19T06:27:43.363+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+[2026-07-19T06:27:43.364+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:125)
+[2026-07-19T06:27:43.366+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:295)
+[2026-07-19T06:27:43.367+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:124)
+[2026-07-19T06:27:43.368+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+[2026-07-19T06:27:43.370+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:78)
+[2026-07-19T06:27:43.371+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:237)
+[2026-07-19T06:27:43.372+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.$anonfun$eagerlyExecuteCommands$1(QueryExecution.scala:155)
+[2026-07-19T06:27:43.372+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:654)
+[2026-07-19T06:27:43.373+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.org$apache$spark$sql$execution$QueryExecution$$eagerlyExecute$1(QueryExecution.scala:154)
+[2026-07-19T06:27:43.375+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$3.applyOrElse(QueryExecution.scala:169)
+[2026-07-19T06:27:43.375+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$3.applyOrElse(QueryExecution.scala:164)
+[2026-07-19T06:27:43.376+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:470)
+[2026-07-19T06:27:43.377+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:86)
+[2026-07-19T06:27:43.378+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:470)
+[2026-07-19T06:27:43.379+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:37)
+[2026-07-19T06:27:43.380+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:360)
+[2026-07-19T06:27:43.381+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:356)
+[2026-07-19T06:27:43.382+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:37)
+[2026-07-19T06:27:43.383+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:37)
+[2026-07-19T06:27:43.384+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:446)
+[2026-07-19T06:27:43.386+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:164)
+[2026-07-19T06:27:43.387+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyCommandExecuted$1(QueryExecution.scala:126)
+[2026-07-19T06:27:43.389+0000] {docker.py:438} INFO - 	at scala.util.Try$.apply(Try.scala:217)
+[2026-07-19T06:27:43.390+0000] {docker.py:438} INFO - 	at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1378)
+[2026-07-19T06:27:43.391+0000] {docker.py:438} INFO - 	at org.apache.spark.util.Utils$.getTryWithCallerStacktrace(Utils.scala:1439)
+[2026-07-19T06:27:43.392+0000] {docker.py:438} INFO - 	at org.apache.spark.util.LazyTry.get(LazyTry.scala:58)
+[2026-07-19T06:27:43.393+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.commandExecuted(QueryExecution.scala:131)
+[2026-07-19T06:27:43.394+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.assertCommandExecuted(QueryExecution.scala:192)
+[2026-07-19T06:27:43.395+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.classic.DataFrameWriter.runCommand(DataFrameWriter.scala:622)
+[2026-07-19T06:27:43.396+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.classic.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:273)
+[2026-07-19T06:27:43.396+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.classic.DataFrameWriter.saveInternal(DataFrameWriter.scala:241)
+[2026-07-19T06:27:43.397+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.classic.DataFrameWriter.save(DataFrameWriter.scala:126)
+[2026-07-19T06:27:43.398+0000] {docker.py:438} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[2026-07-19T06:27:43.399+0000] {docker.py:438} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[2026-07-19T06:27:43.400+0000] {docker.py:438} INFO - 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[2026-07-19T06:27:43.400+0000] {docker.py:438} INFO - 	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[2026-07-19T06:27:43.401+0000] {docker.py:438} INFO - 	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+[2026-07-19T06:27:43.402+0000] {docker.py:438} INFO - 	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2026-07-19T06:27:43.403+0000] {docker.py:438} INFO - 	at py4j.Gateway.invoke(Gateway.java:282)
+[2026-07-19T06:27:43.404+0000] {docker.py:438} INFO - 	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+[2026-07-19T06:27:43.405+0000] {docker.py:438} INFO - 	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+[2026-07-19T06:27:43.406+0000] {docker.py:438} INFO - 	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+[2026-07-19T06:27:43.407+0000] {docker.py:438} INFO - 	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+[2026-07-19T06:27:43.407+0000] {docker.py:438} INFO - 	at java.base/java.lang.Thread.run(Thread.java:840)
+[2026-07-19T06:27:43.408+0000] {docker.py:438} INFO - 	Suppressed: org.apache.spark.util.Utils$OriginalTryStackTraceException: Full stacktrace of original doTryWithCallerStacktrace caller
+[2026-07-19T06:27:43.409+0000] {docker.py:438} INFO - 		at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2734)
+[2026-07-19T06:27:43.410+0000] {docker.py:438} INFO - 		at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+[2026-07-19T06:27:43.411+0000] {docker.py:438} INFO - 		at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+[2026-07-19T06:27:43.412+0000] {docker.py:438} INFO - 		at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:518)
+[2026-07-19T06:27:43.413+0000] {docker.py:438} INFO - 		at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+[2026-07-19T06:27:43.413+0000] {docker.py:438} INFO - 		at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:357)
+[2026-07-19T06:27:43.414+0000] {docker.py:438} INFO - 		at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:342)
+[2026-07-19T06:27:43.415+0000] {docker.py:438} INFO - 		at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:318)
+[2026-07-19T06:27:43.416+0000] {docker.py:438} INFO - 		at org.postgresql.jdbc.PgStatement.executeUpdate(PgStatement.java:291)
+[2026-07-19T06:27:43.417+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.datasources.jdbc.JdbcUtils$.executeStatement(JdbcUtils.scala:1187)
+[2026-07-19T06:27:43.418+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.datasources.jdbc.JdbcUtils$.dropTable(JdbcUtils.scala:86)
+[2026-07-19T06:27:43.418+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.datasources.jdbc.JdbcRelationProvider.createRelation(JdbcRelationProvider.scala:64)
+[2026-07-19T06:27:43.419+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.datasources.SaveIntoDataSourceCommand.run(SaveIntoDataSourceCommand.scala:55)
+[2026-07-19T06:27:43.420+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult$lzycompute(commands.scala:79)
+[2026-07-19T06:27:43.420+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult(commands.scala:77)
+[2026-07-19T06:27:43.421+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.command.ExecutedCommandExec.executeCollect(commands.scala:88)
+[2026-07-19T06:27:43.422+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.QueryExecution.$anonfun$eagerlyExecuteCommands$2(QueryExecution.scala:155)
+[2026-07-19T06:27:43.423+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:163)
+[2026-07-19T06:27:43.424+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:272)
+[2026-07-19T06:27:43.425+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:125)
+[2026-07-19T06:27:43.425+0000] {docker.py:438} INFO - 		at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+[2026-07-19T06:27:43.426+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+[2026-07-19T06:27:43.427+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+[2026-07-19T06:27:43.427+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+[2026-07-19T06:27:43.428+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:125)
+[2026-07-19T06:27:43.428+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:295)
+[2026-07-19T06:27:43.429+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:124)
+[2026-07-19T06:27:43.430+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+[2026-07-19T06:27:43.431+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:78)
+[2026-07-19T06:27:43.432+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:237)
+[2026-07-19T06:27:43.433+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.QueryExecution.$anonfun$eagerlyExecuteCommands$1(QueryExecution.scala:155)
+[2026-07-19T06:27:43.434+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:654)
+[2026-07-19T06:27:43.435+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.QueryExecution.org$apache$spark$sql$execution$QueryExecution$$eagerlyExecute$1(QueryExecution.scala:154)
+[2026-07-19T06:27:43.435+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$3.applyOrElse(QueryExecution.scala:169)
+[2026-07-19T06:27:43.437+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$3.applyOrElse(QueryExecution.scala:164)
+[2026-07-19T06:27:43.438+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:470)
+[2026-07-19T06:27:43.439+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:86)
+[2026-07-19T06:27:43.439+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:470)
+[2026-07-19T06:27:43.440+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:37)
+[2026-07-19T06:27:43.441+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:360)
+[2026-07-19T06:27:43.442+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:356)
+[2026-07-19T06:27:43.443+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:37)
+[2026-07-19T06:27:43.444+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:37)
+[2026-07-19T06:27:43.445+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:446)
+[2026-07-19T06:27:43.446+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:164)
+[2026-07-19T06:27:43.447+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyCommandExecuted$1(QueryExecution.scala:126)
+[2026-07-19T06:27:43.448+0000] {docker.py:438} INFO - 		at scala.util.Try$.apply(Try.scala:217)
+[2026-07-19T06:27:43.448+0000] {docker.py:438} INFO - 		at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1378)
+[2026-07-19T06:27:43.449+0000] {docker.py:438} INFO - 		at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+[2026-07-19T06:27:43.450+0000] {docker.py:438} INFO - 		at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+[2026-07-19T06:27:43.451+0000] {docker.py:438} INFO - 		... 19 more
+[2026-07-19T06:27:43.452+0000] {docker.py:438} INFO - 26/07/19 06:27:43 INFO SparkContext: SparkContext is stopping with exitCode 0 from stop at NativeMethodAccessorImpl.java:0.
+[2026-07-19T06:27:43.453+0000] {docker.py:438} INFO - 26/07/19 06:27:43 INFO SparkUI: Stopped Spark web UI at http://662470a431d4:4040
+[2026-07-19T06:27:43.454+0000] {docker.py:438} INFO - 26/07/19 06:27:43 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+[2026-07-19T06:27:43.455+0000] {docker.py:438} INFO - 26/07/19 06:27:43 INFO MemoryStore: MemoryStore started with capacity 1663.2 MiB
+[2026-07-19T06:27:43.456+0000] {docker.py:438} INFO - 26/07/19 06:27:43 INFO MemoryStore: MemoryStore cleared
+[2026-07-19T06:27:43.458+0000] {docker.py:438} INFO - 26/07/19 06:27:43 INFO BlockManager: BlockManager stopped
+[2026-07-19T06:27:43.458+0000] {docker.py:438} INFO - 26/07/19 06:27:43 INFO BlockManagerMaster: BlockManagerMaster stopped
+[2026-07-19T06:27:43.459+0000] {docker.py:438} INFO - 26/07/19 06:27:43 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+[2026-07-19T06:27:43.460+0000] {docker.py:438} INFO - 26/07/19 06:27:43 INFO SparkContext: Successfully stopped SparkContext
+[2026-07-19T06:27:43.859+0000] {docker.py:438} INFO - Traceback (most recent call last):
+[2026-07-19T06:27:43.860+0000] {docker.py:438} INFO -   File "/app/scripts/spark_transform.py", line 366, in <module>
+[2026-07-19T06:27:43.862+0000] {docker.py:438} INFO -     run_silver_transformation()
+[2026-07-19T06:27:43.863+0000] {docker.py:438} INFO -   File "/app/scripts/spark_transform.py", line 354, in run_silver_transformation
+[2026-07-19T06:27:43.864+0000] {docker.py:438} INFO - write_postgres_table(silver_trip_df,"silver.yellow_tripdata")
+[2026-07-19T06:27:43.864+0000] {docker.py:438} INFO -   File "/app/scripts/spark_transform.py", line 69, in write_postgres_table
+[2026-07-19T06:27:43.865+0000] {docker.py:438} INFO -     .save()
+[2026-07-19T06:27:43.866+0000] {docker.py:438} INFO -   File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/readwriter.py", line 1743, in save
+[2026-07-19T06:27:43.867+0000] {docker.py:438} INFO -   File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+[2026-07-19T06:27:43.868+0000] {docker.py:438} INFO - File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 282, in deco
+[2026-07-19T06:27:43.868+0000] {docker.py:438} INFO - File "/opt/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/protocol.py", line 327, in get_return_value
+[2026-07-19T06:27:43.869+0000] {docker.py:438} INFO - py4j.protocol.Py4JJavaError
+[2026-07-19T06:27:43.902+0000] {docker.py:438} INFO - : An error occurred while calling o359.save.
+[2026-07-19T06:27:43.905+0000] {docker.py:438} INFO - : org.postgresql.util.PSQLException: ERROR: cannot drop table silver.yellow_tripdata because other objects depend on it
+[2026-07-19T06:27:43.906+0000] {docker.py:438} INFO -   Detail: view gold.vw_payment_summary depends on table silver.yellow_tripdata
+[2026-07-19T06:27:43.906+0000] {docker.py:438} INFO - view gold.vw_route_performance depends on table silver.yellow_tripdata
+[2026-07-19T06:27:43.907+0000] {docker.py:438} INFO - view gold.vw_daily_revenue depends on table silver.yellow_tripdata
+[2026-07-19T06:27:43.908+0000] {docker.py:438} INFO -   Hint: Use DROP ... CASCADE to drop the dependent objects too.
+[2026-07-19T06:27:43.909+0000] {docker.py:438} INFO - 	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2734)
+[2026-07-19T06:27:43.910+0000] {docker.py:438} INFO - 	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+[2026-07-19T06:27:43.911+0000] {docker.py:438} INFO - 	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+[2026-07-19T06:27:43.912+0000] {docker.py:438} INFO - 	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:518)
+[2026-07-19T06:27:43.916+0000] {docker.py:438} INFO - 	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+[2026-07-19T06:27:43.918+0000] {docker.py:438} INFO - 	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:357)
+[2026-07-19T06:27:43.920+0000] {docker.py:438} INFO - 	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:342)
+[2026-07-19T06:27:43.921+0000] {docker.py:438} INFO - 	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:318)
+[2026-07-19T06:27:43.923+0000] {docker.py:438} INFO - 	at org.postgresql.jdbc.PgStatement.executeUpdate(PgStatement.java:291)
+[2026-07-19T06:27:43.924+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.jdbc.JdbcUtils$.executeStatement(JdbcUtils.scala:1187)
+[2026-07-19T06:27:43.925+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.jdbc.JdbcUtils$.dropTable(JdbcUtils.scala:86)
+[2026-07-19T06:27:43.925+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.jdbc.JdbcRelationProvider.createRelation(JdbcRelationProvider.scala:64)
+[2026-07-19T06:27:43.926+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.datasources.SaveIntoDataSourceCommand.run(SaveIntoDataSourceCommand.scala:55)
+[2026-07-19T06:27:43.928+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult$lzycompute(commands.scala:79)
+[2026-07-19T06:27:43.928+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult(commands.scala:77)
+[2026-07-19T06:27:43.929+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.command.ExecutedCommandExec.executeCollect(commands.scala:88)
+[2026-07-19T06:27:43.930+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.$anonfun$eagerlyExecuteCommands$2(QueryExecution.scala:155)
+[2026-07-19T06:27:43.933+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:163)
+[2026-07-19T06:27:43.933+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:272)
+[2026-07-19T06:27:43.934+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:125)
+[2026-07-19T06:27:43.935+0000] {docker.py:438} INFO - 	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+[2026-07-19T06:27:43.936+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+[2026-07-19T06:27:43.936+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+[2026-07-19T06:27:43.937+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+[2026-07-19T06:27:43.937+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:125)
+[2026-07-19T06:27:43.938+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:295)
+[2026-07-19T06:27:43.938+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:124)
+[2026-07-19T06:27:43.939+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+[2026-07-19T06:27:43.940+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:78)
+[2026-07-19T06:27:43.940+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:237)
+[2026-07-19T06:27:43.941+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.$anonfun$eagerlyExecuteCommands$1(QueryExecution.scala:155)
+[2026-07-19T06:27:43.942+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:654)
+[2026-07-19T06:27:43.943+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.org$apache$spark$sql$execution$QueryExecution$$eagerlyExecute$1(QueryExecution.scala:154)
+[2026-07-19T06:27:43.945+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$3.applyOrElse(QueryExecution.scala:169)
+[2026-07-19T06:27:43.946+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$3.applyOrElse(QueryExecution.scala:164)
+[2026-07-19T06:27:43.947+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:470)
+[2026-07-19T06:27:43.948+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:86)
+[2026-07-19T06:27:43.949+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:470)
+[2026-07-19T06:27:43.950+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:37)
+[2026-07-19T06:27:43.951+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:360)
+[2026-07-19T06:27:43.951+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:356)
+[2026-07-19T06:27:43.952+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:37)
+[2026-07-19T06:27:43.953+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:37)
+[2026-07-19T06:27:43.954+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:446)
+[2026-07-19T06:27:43.955+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:164)
+[2026-07-19T06:27:43.956+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyCommandExecuted$1(QueryExecution.scala:126)
+[2026-07-19T06:27:43.957+0000] {docker.py:438} INFO - 	at scala.util.Try$.apply(Try.scala:217)
+[2026-07-19T06:27:43.958+0000] {docker.py:438} INFO - 	at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1378)
+[2026-07-19T06:27:43.959+0000] {docker.py:438} INFO - 	at org.apache.spark.util.Utils$.getTryWithCallerStacktrace(Utils.scala:1439)
+[2026-07-19T06:27:43.960+0000] {docker.py:438} INFO - 	at org.apache.spark.util.LazyTry.get(LazyTry.scala:58)
+[2026-07-19T06:27:43.961+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.commandExecuted(QueryExecution.scala:131)
+[2026-07-19T06:27:43.961+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.execution.QueryExecution.assertCommandExecuted(QueryExecution.scala:192)
+[2026-07-19T06:27:43.962+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.classic.DataFrameWriter.runCommand(DataFrameWriter.scala:622)
+[2026-07-19T06:27:43.963+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.classic.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:273)
+[2026-07-19T06:27:43.964+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.classic.DataFrameWriter.saveInternal(DataFrameWriter.scala:241)
+[2026-07-19T06:27:43.965+0000] {docker.py:438} INFO - 	at org.apache.spark.sql.classic.DataFrameWriter.save(DataFrameWriter.scala:126)
+[2026-07-19T06:27:43.965+0000] {docker.py:438} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[2026-07-19T06:27:43.966+0000] {docker.py:438} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[2026-07-19T06:27:43.967+0000] {docker.py:438} INFO - 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[2026-07-19T06:27:43.967+0000] {docker.py:438} INFO - 	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[2026-07-19T06:27:43.968+0000] {docker.py:438} INFO - 	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+[2026-07-19T06:27:43.969+0000] {docker.py:438} INFO - 	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2026-07-19T06:27:43.970+0000] {docker.py:438} INFO - 	at py4j.Gateway.invoke(Gateway.java:282)
+[2026-07-19T06:27:43.971+0000] {docker.py:438} INFO - 	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+[2026-07-19T06:27:43.972+0000] {docker.py:438} INFO - 	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+[2026-07-19T06:27:43.973+0000] {docker.py:438} INFO - 	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+[2026-07-19T06:27:43.974+0000] {docker.py:438} INFO - 	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+[2026-07-19T06:27:43.975+0000] {docker.py:438} INFO - 	at java.base/java.lang.Thread.run(Thread.java:840)
+[2026-07-19T06:27:43.976+0000] {docker.py:438} INFO - 	Suppressed: org.apache.spark.util.Utils$OriginalTryStackTraceException: Full stacktrace of original doTryWithCallerStacktrace caller
+[2026-07-19T06:27:43.976+0000] {docker.py:438} INFO - 		at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2734)
+[2026-07-19T06:27:43.977+0000] {docker.py:438} INFO - 		at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+[2026-07-19T06:27:43.979+0000] {docker.py:438} INFO - 		at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+[2026-07-19T06:27:43.980+0000] {docker.py:438} INFO - 		at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:518)
+[2026-07-19T06:27:43.981+0000] {docker.py:438} INFO - 		at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+[2026-07-19T06:27:43.982+0000] {docker.py:438} INFO - 		at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:357)
+[2026-07-19T06:27:43.982+0000] {docker.py:438} INFO - 		at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:342)
+[2026-07-19T06:27:43.983+0000] {docker.py:438} INFO - 		at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:318)
+[2026-07-19T06:27:43.984+0000] {docker.py:438} INFO - 		at org.postgresql.jdbc.PgStatement.executeUpdate(PgStatement.java:291)
+[2026-07-19T06:27:43.985+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.datasources.jdbc.JdbcUtils$.executeStatement(JdbcUtils.scala:1187)
+[2026-07-19T06:27:43.986+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.datasources.jdbc.JdbcUtils$.dropTable(JdbcUtils.scala:86)
+[2026-07-19T06:27:43.986+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.datasources.jdbc.JdbcRelationProvider.createRelation(JdbcRelationProvider.scala:64)
+[2026-07-19T06:27:43.987+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.datasources.SaveIntoDataSourceCommand.run(SaveIntoDataSourceCommand.scala:55)
+[2026-07-19T06:27:43.987+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult$lzycompute(commands.scala:79)
+[2026-07-19T06:27:43.988+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult(commands.scala:77)
+[2026-07-19T06:27:43.989+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.command.ExecutedCommandExec.executeCollect(commands.scala:88)
+[2026-07-19T06:27:43.989+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.QueryExecution.$anonfun$eagerlyExecuteCommands$2(QueryExecution.scala:155)
+[2026-07-19T06:27:43.990+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:163)
+[2026-07-19T06:27:43.991+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:272)
+[2026-07-19T06:27:43.992+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:125)
+[2026-07-19T06:27:43.993+0000] {docker.py:438} INFO - 		at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+[2026-07-19T06:27:43.993+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+[2026-07-19T06:27:43.994+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+[2026-07-19T06:27:43.995+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+[2026-07-19T06:27:43.995+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:125)
+[2026-07-19T06:27:43.996+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:295)
+[2026-07-19T06:27:43.997+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:124)
+[2026-07-19T06:27:43.997+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+[2026-07-19T06:27:43.998+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:78)
+[2026-07-19T06:27:43.999+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:237)
+[2026-07-19T06:27:44.000+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.QueryExecution.$anonfun$eagerlyExecuteCommands$1(QueryExecution.scala:155)
+[2026-07-19T06:27:44.001+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:654)
+[2026-07-19T06:27:44.002+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.QueryExecution.org$apache$spark$sql$execution$QueryExecution$$eagerlyExecute$1(QueryExecution.scala:154)
+[2026-07-19T06:27:44.002+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$3.applyOrElse(QueryExecution.scala:169)
+[2026-07-19T06:27:44.003+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$3.applyOrElse(QueryExecution.scala:164)
+[2026-07-19T06:27:44.003+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:470)
+[2026-07-19T06:27:44.004+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:86)
+[2026-07-19T06:27:44.005+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:470)
+[2026-07-19T06:27:44.006+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:37)
+[2026-07-19T06:27:44.007+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:360)
+[2026-07-19T06:27:44.007+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:356)
+[2026-07-19T06:27:44.008+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:37)
+[2026-07-19T06:27:44.009+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:37)
+[2026-07-19T06:27:44.010+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:446)
+[2026-07-19T06:27:44.010+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:164)
+[2026-07-19T06:27:44.011+0000] {docker.py:438} INFO - 		at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyCommandExecuted$1(QueryExecution.scala:126)
+[2026-07-19T06:27:44.011+0000] {docker.py:438} INFO - 		at scala.util.Try$.apply(Try.scala:217)
+[2026-07-19T06:27:44.012+0000] {docker.py:438} INFO - 		at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1378)
+[2026-07-19T06:27:44.013+0000] {docker.py:438} INFO - 		at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+[2026-07-19T06:27:44.014+0000] {docker.py:438} INFO - 		at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+[2026-07-19T06:27:44.016+0000] {docker.py:438} INFO - 		... 19 more
+[2026-07-19T06:27:44.017+0000] {docker.py:438} INFO - 26/07/19 06:27:43 INFO ShutdownHookManager: Shutdown hook called
+[2026-07-19T06:27:44.018+0000] {docker.py:438} INFO - 26/07/19 06:27:43 INFO ShutdownHookManager: Deleting directory /tmp/spark-dd1f53b6-9289-4d90-8238-5d97837b345a
+[2026-07-19T06:27:44.018+0000] {docker.py:438} INFO - 26/07/19 06:27:43 INFO ShutdownHookManager: Deleting directory /tmp/spark-dd1f53b6-9289-4d90-8238-5d97837b345a/pyspark-36660245-7092-4d30-be9c-e9f3410dcb3c
+[2026-07-19T06:27:44.021+0000] {docker.py:438} INFO - 26/07/19 06:27:43 INFO ShutdownHookManager: Deleting directory /tmp/artifacts-163fd050-4da6-4cd6-91e3-227d58824937
+[2026-07-19T06:27:44.022+0000] {docker.py:438} INFO - 26/07/19 06:27:43 INFO ShutdownHookManager: Deleting directory /tmp/spark-6e73c737-d7c0-4f7b-b167-2b7336477c8c
+[2026-07-19T06:27:44.273+0000] {taskinstance.py:3313} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/docker/operators/docker.py", line 512, in execute
+    return self._run_image()
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/docker/operators/docker.py", line 384, in _run_image
+    return self._run_image_with_mounts(self.mounts, add_tmp_variable=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/docker/operators/docker.py", line 446, in _run_image_with_mounts
+    raise DockerContainerFailedException(f"Docker container failed: {result!r}", logs=log_lines)
+airflow.providers.docker.exceptions.DockerContainerFailedException: Docker container failed: {'StatusCode': 1}
+[2026-07-19T06:27:44.279+0000] {taskinstance.py:1226} INFO - Marking task as FAILED. dag_id=taxi_data_pipeline, task_id=transform_to_silver, run_id=docker_startup_20260719_062313, execution_date=20260719T062316, start_date=20260719T062728, end_date=20260719T062744
+[2026-07-19T06:27:44.321+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-07-19T06:27:44.324+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 12 for task transform_to_silver (Docker container failed: {'StatusCode': 1}; 446)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3006, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 274, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3161, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3185, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 768, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/docker/operators/docker.py", line 512, in execute
+    return self._run_image()
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/docker/operators/docker.py", line 384, in _run_image
+    return self._run_image_with_mounts(self.mounts, add_tmp_variable=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/providers/docker/operators/docker.py", line 446, in _run_image_with_mounts
+    raise DockerContainerFailedException(f"Docker container failed: {result!r}", logs=log_lines)
+airflow.providers.docker.exceptions.DockerContainerFailedException: Docker container failed: {'StatusCode': 1}
+[2026-07-19T06:27:44.365+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-07-19T06:27:44.391+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-07-19T06:27:44.398+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

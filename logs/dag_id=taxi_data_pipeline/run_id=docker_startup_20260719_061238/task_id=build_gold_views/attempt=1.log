@@ -1,0 +1,18 @@
+[2026-07-19T06:16:01.474+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-07-19T06:16:01.497+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: taxi_data_pipeline.build_gold_views docker_startup_20260719_061238 [queued]>
+[2026-07-19T06:16:01.511+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: taxi_data_pipeline.build_gold_views docker_startup_20260719_061238 [queued]>
+[2026-07-19T06:16:01.512+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-07-19T06:16:01.526+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): build_gold_views> on 2026-07-19 06:12:42+00:00
+[2026-07-19T06:16:01.532+0000] {standard_task_runner.py:72} INFO - Started process 406 to run task
+[2026-07-19T06:16:01.536+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'taxi_data_pipeline', 'build_gold_views', 'docker_startup_20260719_061238', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/taxi_pipeline_dag.py', '--cfg-path', '/tmp/tmppuhcx8m6']
+[2026-07-19T06:16:01.539+0000] {standard_task_runner.py:105} INFO - Job 6: Subtask build_gold_views
+[2026-07-19T06:16:01.618+0000] {task_command.py:467} INFO - Running <TaskInstance: taxi_data_pipeline.build_gold_views docker_startup_20260719_061238 [running]> on host 951e8b44e4c1
+[2026-07-19T06:16:01.700+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='taxi_data_pipeline' AIRFLOW_CTX_TASK_ID='build_gold_views' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T06:12:42+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='docker_startup_20260719_061238'
+[2026-07-19T06:16:01.704+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-07-19T06:16:01.724+0000] {logging_mixin.py:190} INFO - Menjalankan script: /opt/***/project/scripts/gold_view.py
+[2026-07-19T06:16:02.385+0000] {python.py:240} INFO - Done. Returned value was: None
+[2026-07-19T06:16:02.395+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-07-19T06:16:02.397+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=taxi_data_pipeline, task_id=build_gold_views, run_id=docker_startup_20260719_061238, execution_date=20260719T061242, start_date=20260719T061601, end_date=20260719T061602
+[2026-07-19T06:16:02.483+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-07-19T06:16:02.498+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-07-19T06:16:02.517+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

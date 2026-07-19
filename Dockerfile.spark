@@ -1,0 +1,15 @@
+FROM apache/spark:4.0.1-python3
+
+USER root
+
+RUN mkdir -p \
+    /opt/spark/work-dir/.ivy2/cache \
+    /opt/spark/work-dir/.ivy2/jars \
+    /app/scripts \
+    && chmod -R 777 /opt/spark/work-dir
+
+COPY scripts/spark_transform.py /app/scripts/spark_transform.py
+
+WORKDIR /app
+
+ENTRYPOINT []

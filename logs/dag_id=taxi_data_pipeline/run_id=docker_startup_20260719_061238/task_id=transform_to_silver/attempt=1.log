@@ -1,0 +1,371 @@
+[2026-07-19T06:14:38.128+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-07-19T06:14:38.168+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: taxi_data_pipeline.transform_to_silver docker_startup_20260719_061238 [queued]>
+[2026-07-19T06:14:38.188+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: taxi_data_pipeline.transform_to_silver docker_startup_20260719_061238 [queued]>
+[2026-07-19T06:14:38.189+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-07-19T06:14:38.211+0000] {taskinstance.py:2890} INFO - Executing <Task(DockerOperator): transform_to_silver> on 2026-07-19 06:12:42+00:00
+[2026-07-19T06:14:38.219+0000] {standard_task_runner.py:72} INFO - Started process 338 to run task
+[2026-07-19T06:14:38.222+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'taxi_data_pipeline', 'transform_to_silver', 'docker_startup_20260719_061238', '--job-id', '5', '--raw', '--subdir', 'DAGS_FOLDER/taxi_pipeline_dag.py', '--cfg-path', '/tmp/tmp3_ekhhlv']
+[2026-07-19T06:14:38.225+0000] {standard_task_runner.py:105} INFO - Job 5: Subtask transform_to_silver
+[2026-07-19T06:14:38.313+0000] {task_command.py:467} INFO - Running <TaskInstance: taxi_data_pipeline.transform_to_silver docker_startup_20260719_061238 [running]> on host 951e8b44e4c1
+[2026-07-19T06:14:38.442+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering' AIRFLOW_CTX_DAG_ID='taxi_data_pipeline' AIRFLOW_CTX_TASK_ID='transform_to_silver' AIRFLOW_CTX_EXECUTION_DATE='2026-07-19T06:12:42+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='docker_startup_20260719_061238'
+[2026-07-19T06:14:38.445+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-07-19T06:14:38.713+0000] {docker.py:367} INFO - Starting docker container from image taxi-spark:latest
+[2026-07-19T06:14:39.835+0000] {docker.py:438} INFO - WARNING: Using incubator modules: jdk.incubator.vector
+[2026-07-19T06:14:41.964+0000] {docker.py:438} INFO - :: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+[2026-07-19T06:14:42.053+0000] {docker.py:438} INFO - Ivy Default Cache set to: /opt/spark/work-dir/.ivy2/cache
+[2026-07-19T06:14:42.054+0000] {docker.py:438} INFO - The jars for the packages stored in: /opt/spark/work-dir/.ivy2/jars
+[2026-07-19T06:14:42.058+0000] {docker.py:438} INFO - org.postgresql#postgresql added as a dependency
+[2026-07-19T06:14:42.059+0000] {docker.py:438} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-21116fa1-efdd-47ad-b029-dd867827f8ae;1.0
+[2026-07-19T06:14:42.060+0000] {docker.py:438} INFO - confs: [default]
+[2026-07-19T06:14:42.705+0000] {docker.py:438} INFO - found org.postgresql#postgresql;42.7.7 in central
+[2026-07-19T06:14:43.033+0000] {docker.py:438} INFO - found org.checkerframework#checker-qual;3.49.3 in central
+[2026-07-19T06:14:43.095+0000] {docker.py:438} INFO - downloading https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.7/postgresql-42.7.7.jar ...
+[2026-07-19T06:14:43.513+0000] {docker.py:438} INFO - [SUCCESSFUL ] org.postgresql#postgresql;42.7.7!postgresql.jar (471ms)
+[2026-07-19T06:14:43.534+0000] {docker.py:438} INFO - downloading https://repo1.maven.org/maven2/org/checkerframework/checker-qual/3.49.3/checker-qual-3.49.3.jar ...
+[2026-07-19T06:14:43.634+0000] {docker.py:438} INFO - [SUCCESSFUL ] org.checkerframework#checker-qual;3.49.3!checker-qual.jar (119ms)
+[2026-07-19T06:14:43.635+0000] {docker.py:438} INFO - :: resolution report :: resolve 981ms :: artifacts dl 594ms
+[2026-07-19T06:14:43.636+0000] {docker.py:438} INFO - 	:: modules in use:
+[2026-07-19T06:14:43.637+0000] {docker.py:438} INFO - org.checkerframework#checker-qual;3.49.3 from central in [default]
+[2026-07-19T06:14:43.639+0000] {docker.py:438} INFO - 	org.postgresql#postgresql;42.7.7 from central in [default]
+[2026-07-19T06:14:43.640+0000] {docker.py:438} INFO - 	---------------------------------------------------------------------
+[2026-07-19T06:14:43.641+0000] {docker.py:438} INFO - 	|                  |            modules            ||   artifacts   |
+[2026-07-19T06:14:43.642+0000] {docker.py:438} INFO - 	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+[2026-07-19T06:14:43.643+0000] {docker.py:438} INFO - 	---------------------------------------------------------------------
+[2026-07-19T06:14:43.644+0000] {docker.py:438} INFO - |      default     |   2   |   2   |   2   |   0   ||   2   |   2   |
+[2026-07-19T06:14:43.646+0000] {docker.py:438} INFO - 	---------------------------------------------------------------------
+[2026-07-19T06:14:43.647+0000] {docker.py:438} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-21116fa1-efdd-47ad-b029-dd867827f8ae
+[2026-07-19T06:14:43.648+0000] {docker.py:438} INFO - 	confs: [default]
+[2026-07-19T06:14:43.650+0000] {docker.py:438} INFO - 2 artifacts copied, 0 already retrieved (1305kB/11ms)
+[2026-07-19T06:14:43.952+0000] {docker.py:438} INFO - 26/07/19 06:14:43 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-07-19T06:14:44.727+0000] {docker.py:438} INFO - Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+[2026-07-19T06:14:44.737+0000] {docker.py:438} INFO - 26/07/19 06:14:44 INFO SparkContext: Running Spark version 4.0.1
+[2026-07-19T06:14:44.740+0000] {docker.py:438} INFO - 26/07/19 06:14:44 INFO SparkContext: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+[2026-07-19T06:14:44.741+0000] {docker.py:438} INFO - 26/07/19 06:14:44 INFO SparkContext: Java version 17.0.16
+[2026-07-19T06:14:44.767+0000] {docker.py:438} INFO - 26/07/19 06:14:44 INFO ResourceUtils: ==============================================================
+[2026-07-19T06:14:44.770+0000] {docker.py:438} INFO - 26/07/19 06:14:44 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-07-19T06:14:44.771+0000] {docker.py:438} INFO - 26/07/19 06:14:44 INFO ResourceUtils: ==============================================================
+[2026-07-19T06:14:44.772+0000] {docker.py:438} INFO - 26/07/19 06:14:44 INFO SparkContext: Submitted application: TaxiPySparkTransformation
+[2026-07-19T06:14:44.799+0000] {docker.py:438} INFO - 26/07/19 06:14:44 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-07-19T06:14:44.802+0000] {docker.py:438} INFO - 26/07/19 06:14:44 INFO ResourceProfile: Limiting resource is cpu
+[2026-07-19T06:14:44.806+0000] {docker.py:438} INFO - 26/07/19 06:14:44 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-07-19T06:14:44.869+0000] {docker.py:438} INFO - 26/07/19 06:14:44 INFO SecurityManager: Changing view acls to: root
+[2026-07-19T06:14:44.871+0000] {docker.py:438} INFO - 26/07/19 06:14:44 INFO SecurityManager: Changing modify acls to: root
+[2026-07-19T06:14:44.872+0000] {docker.py:438} INFO - 26/07/19 06:14:44 INFO SecurityManager: Changing view acls groups to: root
+[2026-07-19T06:14:44.874+0000] {docker.py:438} INFO - 26/07/19 06:14:44 INFO SecurityManager: Changing modify acls groups to: root
+[2026-07-19T06:14:44.876+0000] {docker.py:438} INFO - 26/07/19 06:14:44 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY; RPC SSL disabled
+[2026-07-19T06:14:45.143+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Utils: Successfully started service 'sparkDriver' on port 45769.
+[2026-07-19T06:14:45.180+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO SparkEnv: Registering MapOutputTracker
+[2026-07-19T06:14:45.193+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO SparkEnv: Registering BlockManagerMaster
+[2026-07-19T06:14:45.210+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-07-19T06:14:45.211+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-07-19T06:14:45.216+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-07-19T06:14:45.242+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-f5e87e11-cc05-48ad-a7b7-72500f9082e6
+[2026-07-19T06:14:45.267+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-07-19T06:14:45.413+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+[2026-07-19T06:14:45.481+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+[2026-07-19T06:14:45.521+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO SparkContext: Added JAR file:///opt/spark/work-dir/.ivy2/jars/org.postgresql_postgresql-42.7.7.jar at spark://46221ded24ea:45769/jars/org.postgresql_postgresql-42.7.7.jar with timestamp 1784441684718
+[2026-07-19T06:14:45.522+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO SparkContext: Added JAR file:///opt/spark/work-dir/.ivy2/jars/org.checkerframework_checker-qual-3.49.3.jar at spark://46221ded24ea:45769/jars/org.checkerframework_checker-qual-3.49.3.jar with timestamp 1784441684718
+[2026-07-19T06:14:45.523+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO SparkContext: Added file file:///opt/spark/work-dir/.ivy2/jars/org.postgresql_postgresql-42.7.7.jar at file:///opt/spark/work-dir/.ivy2/jars/org.postgresql_postgresql-42.7.7.jar with timestamp 1784441684718
+[2026-07-19T06:14:45.525+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Utils: Copying /opt/spark/work-dir/.ivy2/jars/org.postgresql_postgresql-42.7.7.jar to /tmp/spark-4663c814-1e18-40b8-b56c-050b216cfc0e/userFiles-2bf41090-99d6-4d87-9aab-36f3508830bc/org.postgresql_postgresql-42.7.7.jar
+[2026-07-19T06:14:45.537+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO SparkContext: Added file file:///opt/spark/work-dir/.ivy2/jars/org.checkerframework_checker-qual-3.49.3.jar at file:///opt/spark/work-dir/.ivy2/jars/org.checkerframework_checker-qual-3.49.3.jar with timestamp 1784441684718
+[2026-07-19T06:14:45.538+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Utils: Copying /opt/spark/work-dir/.ivy2/jars/org.checkerframework_checker-qual-3.49.3.jar to /tmp/spark-4663c814-1e18-40b8-b56c-050b216cfc0e/userFiles-2bf41090-99d6-4d87-9aab-36f3508830bc/org.checkerframework_checker-qual-3.49.3.jar
+[2026-07-19T06:14:45.559+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO SecurityManager: Changing view acls to: root
+[2026-07-19T06:14:45.560+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO SecurityManager: Changing modify acls to: root
+[2026-07-19T06:14:45.562+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO SecurityManager: Changing view acls groups to: root
+[2026-07-19T06:14:45.563+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO SecurityManager: Changing modify acls groups to: root
+[2026-07-19T06:14:45.564+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY; RPC SSL disabled
+[2026-07-19T06:14:45.694+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Executor: Starting executor ID driver on host 46221ded24ea
+[2026-07-19T06:14:45.695+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Executor: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+[2026-07-19T06:14:45.696+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Executor: Java version 17.0.16
+[2026-07-19T06:14:45.711+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+[2026-07-19T06:14:45.714+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@3f7a33eb for default.
+[2026-07-19T06:14:45.725+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Executor: Fetching file:///opt/spark/work-dir/.ivy2/jars/org.postgresql_postgresql-42.7.7.jar with timestamp 1784441684718
+[2026-07-19T06:14:45.744+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Utils: /opt/spark/work-dir/.ivy2/jars/org.postgresql_postgresql-42.7.7.jar has been previously copied to /tmp/spark-4663c814-1e18-40b8-b56c-050b216cfc0e/userFiles-2bf41090-99d6-4d87-9aab-36f3508830bc/org.postgresql_postgresql-42.7.7.jar
+[2026-07-19T06:14:45.747+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Executor: Fetching file:///opt/spark/work-dir/.ivy2/jars/org.checkerframework_checker-qual-3.49.3.jar with timestamp 1784441684718
+[2026-07-19T06:14:45.749+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Utils: /opt/spark/work-dir/.ivy2/jars/org.checkerframework_checker-qual-3.49.3.jar has been previously copied to /tmp/spark-4663c814-1e18-40b8-b56c-050b216cfc0e/userFiles-2bf41090-99d6-4d87-9aab-36f3508830bc/org.checkerframework_checker-qual-3.49.3.jar
+[2026-07-19T06:14:45.753+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Executor: Fetching spark://46221ded24ea:45769/jars/org.postgresql_postgresql-42.7.7.jar with timestamp 1784441684718
+[2026-07-19T06:14:45.797+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO TransportClientFactory: Successfully created connection to 46221ded24ea/172.30.0.6:45769 after 30 ms (0 ms spent in bootstraps)
+[2026-07-19T06:14:45.802+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Utils: Fetching spark://46221ded24ea:45769/jars/org.postgresql_postgresql-42.7.7.jar to /tmp/spark-4663c814-1e18-40b8-b56c-050b216cfc0e/userFiles-2bf41090-99d6-4d87-9aab-36f3508830bc/fetchFileTemp7021728706493800719.tmp
+[2026-07-19T06:14:45.823+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Utils: /tmp/spark-4663c814-1e18-40b8-b56c-050b216cfc0e/userFiles-2bf41090-99d6-4d87-9aab-36f3508830bc/fetchFileTemp7021728706493800719.tmp has been previously copied to /tmp/spark-4663c814-1e18-40b8-b56c-050b216cfc0e/userFiles-2bf41090-99d6-4d87-9aab-36f3508830bc/org.postgresql_postgresql-42.7.7.jar
+[2026-07-19T06:14:45.860+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Executor: Adding file:/tmp/spark-4663c814-1e18-40b8-b56c-050b216cfc0e/userFiles-2bf41090-99d6-4d87-9aab-36f3508830bc/org.postgresql_postgresql-42.7.7.jar to class loader default
+[2026-07-19T06:14:45.861+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Executor: Fetching spark://46221ded24ea:45769/jars/org.checkerframework_checker-qual-3.49.3.jar with timestamp 1784441684718
+[2026-07-19T06:14:45.862+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Utils: Fetching spark://46221ded24ea:45769/jars/org.checkerframework_checker-qual-3.49.3.jar to /tmp/spark-4663c814-1e18-40b8-b56c-050b216cfc0e/userFiles-2bf41090-99d6-4d87-9aab-36f3508830bc/fetchFileTemp10909103521658037618.tmp
+[2026-07-19T06:14:45.864+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Utils: /tmp/spark-4663c814-1e18-40b8-b56c-050b216cfc0e/userFiles-2bf41090-99d6-4d87-9aab-36f3508830bc/fetchFileTemp10909103521658037618.tmp has been previously copied to /tmp/spark-4663c814-1e18-40b8-b56c-050b216cfc0e/userFiles-2bf41090-99d6-4d87-9aab-36f3508830bc/org.checkerframework_checker-qual-3.49.3.jar
+[2026-07-19T06:14:45.867+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Executor: Adding file:/tmp/spark-4663c814-1e18-40b8-b56c-050b216cfc0e/userFiles-2bf41090-99d6-4d87-9aab-36f3508830bc/org.checkerframework_checker-qual-3.49.3.jar to class loader default
+[2026-07-19T06:14:45.879+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 40345.
+[2026-07-19T06:14:45.880+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO NettyBlockTransferService: Server created on 46221ded24ea:40345
+[2026-07-19T06:14:45.883+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-07-19T06:14:45.916+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 46221ded24ea, 40345, None)
+[2026-07-19T06:14:45.925+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO BlockManagerMasterEndpoint: Registering block manager 46221ded24ea:40345 with 1663.2 MiB RAM, BlockManagerId(driver, 46221ded24ea, 40345, None)
+[2026-07-19T06:14:45.928+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 46221ded24ea, 40345, None)
+[2026-07-19T06:14:45.930+0000] {docker.py:438} INFO - 26/07/19 06:14:45 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 46221ded24ea, 40345, None)
+[2026-07-19T06:14:48.333+0000] {docker.py:438} INFO - Reading Bronze Data From PostgreSql...
+[2026-07-19T06:14:48.347+0000] {docker.py:438} INFO - 26/07/19 06:14:48 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+[2026-07-19T06:14:48.353+0000] {docker.py:438} INFO - 26/07/19 06:14:48 INFO SharedState: Warehouse path is 'file:/app/spark-warehouse'.
+[2026-07-19T06:14:50.386+0000] {docker.py:438} INFO - Writing Silver tables to PostgreSQL...
+[2026-07-19T06:14:50.927+0000] {docker.py:438} INFO - 26/07/19 06:14:50 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[2026-07-19T06:14:51.889+0000] {docker.py:438} INFO - 26/07/19 06:14:51 INFO CodeGenerator: Code generated in 194.086056 ms
+[2026-07-19T06:14:51.962+0000] {docker.py:438} INFO - 26/07/19 06:14:51 INFO CodeGenerator: Code generated in 251.91469 ms
+[2026-07-19T06:14:52.072+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: Registering RDD 7 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) as input to shuffle 1
+[2026-07-19T06:14:52.078+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: Got map stage job 1 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+[2026-07-19T06:14:52.080+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: Final stage: ShuffleMapStage 0 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+[2026-07-19T06:14:52.081+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: Parents of final stage: List()
+[2026-07-19T06:14:52.082+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: Missing parents: List()
+[2026-07-19T06:14:52.086+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: Submitting ShuffleMapStage 0 (MapPartitionsRDD[7] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+[2026-07-19T06:14:52.129+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO MemoryStore: MemoryStore started with capacity 1663.2 MiB
+[2026-07-19T06:14:52.150+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 71.8 KiB, free 1663.1 MiB)
+[2026-07-19T06:14:52.185+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 27.0 KiB, free 1663.1 MiB)
+[2026-07-19T06:14:52.199+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1676
+[2026-07-19T06:14:52.222+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 0 (MapPartitionsRDD[7] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+[2026-07-19T06:14:52.228+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO TaskSchedulerImpl: Adding task set 0.0 with 1 tasks resource profile 0
+[2026-07-19T06:14:52.234+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: Registering RDD 5 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) as input to shuffle 0
+[2026-07-19T06:14:52.235+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: Got map stage job 0 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+[2026-07-19T06:14:52.236+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: Final stage: ShuffleMapStage 1 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+[2026-07-19T06:14:52.237+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: Parents of final stage: List()
+[2026-07-19T06:14:52.239+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: Missing parents: List()
+[2026-07-19T06:14:52.240+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: Submitting ShuffleMapStage 1 (MapPartitionsRDD[5] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+[2026-07-19T06:14:52.248+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 27.3 KiB, free 1663.1 MiB)
+[2026-07-19T06:14:52.255+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 12.5 KiB, free 1663.1 MiB)
+[2026-07-19T06:14:52.258+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (46221ded24ea,executor driver, partition 0, PROCESS_LOCAL, 10119 bytes) 
+[2026-07-19T06:14:52.259+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1676
+[2026-07-19T06:14:52.260+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 1 (MapPartitionsRDD[5] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+[2026-07-19T06:14:52.262+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO TaskSchedulerImpl: Adding task set 1.0 with 1 tasks resource profile 0
+[2026-07-19T06:14:52.272+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 1) (46221ded24ea,executor driver, partition 0, PROCESS_LOCAL, 10119 bytes)
+[2026-07-19T06:14:52.280+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO Executor: Running task 0.0 in stage 1.0 (TID 1)
+[2026-07-19T06:14:52.285+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO Executor: Running task 0.0 in stage 0.0 (TID 0)
+[2026-07-19T06:14:52.458+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO CodeGenerator: Code generated in 33.662217 ms
+[2026-07-19T06:14:52.519+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO CodeGenerator: Code generated in 49.017489 ms
+[2026-07-19T06:14:52.552+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO CodeGenerator: Code generated in 16.889868 ms
+[2026-07-19T06:14:52.596+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO JDBCRDD: closed connection
+[2026-07-19T06:14:52.650+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO CodeGenerator: Code generated in 13.925126 ms
+[2026-07-19T06:14:52.688+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO CodeGenerator: Code generated in 19.12499 ms
+[2026-07-19T06:14:52.707+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO CodeGenerator: Code generated in 14.979468 ms
+[2026-07-19T06:14:52.729+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO CodeGenerator: Code generated in 12.770907 ms
+[2026-07-19T06:14:52.756+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO CodeGenerator: Code generated in 13.633485 ms
+[2026-07-19T06:14:52.774+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO SecurityManager: Changing view acls to: root
+[2026-07-19T06:14:52.776+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO SecurityManager: Changing modify acls to: root
+[2026-07-19T06:14:52.777+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO SecurityManager: Changing view acls groups to: root
+[2026-07-19T06:14:52.779+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO SecurityManager: Changing modify acls groups to: root
+[2026-07-19T06:14:52.780+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY; RPC SSL disabled
+[2026-07-19T06:14:52.856+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO CodeGenerator: Code generated in 79.895798 ms
+[2026-07-19T06:14:52.878+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO Executor: Finished task 0.0 in stage 1.0 (TID 1). 2278 bytes result sent to driver
+[2026-07-19T06:14:52.912+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 1) in 638 ms on 46221ded24ea (executor driver) (1/1)
+[2026-07-19T06:14:52.917+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO TaskSchedulerImpl: Removed TaskSet 1.0 whose tasks have all completed, from pool
+[2026-07-19T06:14:52.932+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO CodeGenerator: Code generated in 60.665192 ms
+[2026-07-19T06:14:52.941+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: ShuffleMapStage 1 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 701 ms
+[2026-07-19T06:14:52.945+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: looking for newly runnable stages
+[2026-07-19T06:14:52.947+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO CodeGenerator: Code generated in 5.980497 ms
+[2026-07-19T06:14:52.948+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: running: HashSet(ShuffleMapStage 0)
+[2026-07-19T06:14:52.949+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: waiting: HashSet()
+[2026-07-19T06:14:52.951+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO DAGScheduler: failed: HashSet()
+[2026-07-19T06:14:52.977+0000] {docker.py:438} INFO - 26/07/19 06:14:52 INFO CodeGenerator: Code generated in 9.511152 ms
+[2026-07-19T06:14:53.030+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO ShufflePartitionsUtil: For shuffle(0, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+[2026-07-19T06:14:53.047+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO ShufflePartitionsUtil: For shuffle(0, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+[2026-07-19T06:14:53.107+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO CodeGenerator: Code generated in 8.803163 ms
+[2026-07-19T06:14:53.109+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO CodeGenerator: Code generated in 10.217973 ms
+[2026-07-19T06:14:53.176+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO SparkContext: Starting job: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+[2026-07-19T06:14:53.191+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO SparkContext: Starting job: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+[2026-07-19T06:14:53.197+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: Got job 2 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+[2026-07-19T06:14:53.200+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: Final stage: ResultStage 3 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+[2026-07-19T06:14:53.204+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 2)
+[2026-07-19T06:14:53.206+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: Missing parents: List()
+[2026-07-19T06:14:53.207+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: Submitting ResultStage 3 (MapPartitionsRDD[15] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+[2026-07-19T06:14:53.225+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 37.7 KiB, free 1598.8 MiB)
+[2026-07-19T06:14:53.232+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 16.1 KiB, free 1598.8 MiB)
+[2026-07-19T06:14:53.234+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO SparkContext: Created broadcast 2 from broadcast at DAGScheduler.scala:1676
+[2026-07-19T06:14:53.237+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 3 (MapPartitionsRDD[15] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+[2026-07-19T06:14:53.238+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO TaskSchedulerImpl: Adding task set 3.0 with 1 tasks resource profile 0
+[2026-07-19T06:14:53.241+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: Got job 3 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+[2026-07-19T06:14:53.244+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: Final stage: ResultStage 4 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+[2026-07-19T06:14:53.245+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 2)
+[2026-07-19T06:14:53.249+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: Missing parents: List()
+[2026-07-19T06:14:53.250+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: Submitting ResultStage 4 (MapPartitionsRDD[14] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+[2026-07-19T06:14:53.252+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO TaskSetManager: Starting task 0.0 in stage 3.0 (TID 2) (46221ded24ea,executor driver, partition 0, NODE_LOCAL, 10284 bytes)
+[2026-07-19T06:14:53.253+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO Executor: Running task 0.0 in stage 3.0 (TID 2)
+[2026-07-19T06:14:53.254+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 40.3 KiB, free 1598.8 MiB)
+[2026-07-19T06:14:53.256+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 16.9 KiB, free 1598.7 MiB)
+[2026-07-19T06:14:53.257+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO SparkContext: Created broadcast 3 from broadcast at DAGScheduler.scala:1676
+[2026-07-19T06:14:53.258+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 4 (MapPartitionsRDD[14] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+[2026-07-19T06:14:53.259+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO TaskSchedulerImpl: Adding task set 4.0 with 1 tasks resource profile 0
+[2026-07-19T06:14:53.322+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO ShuffleBlockFetcherIterator: Getting 1 (11.9 KiB) non-empty blocks including 1 (11.9 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-07-19T06:14:53.325+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 20 ms
+[2026-07-19T06:14:53.340+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO CodeGenerator: Code generated in 7.652088 ms
+[2026-07-19T06:14:53.407+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO CodeGenerator: Code generated in 12.707307 ms
+[2026-07-19T06:14:53.420+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO CodeGenerator: Code generated in 6.581377 ms
+[2026-07-19T06:14:53.430+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO CodeGenerator: Code generated in 6.850533 ms
+[2026-07-19T06:14:53.445+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO Executor: Finished task 0.0 in stage 3.0 (TID 2). 13587 bytes result sent to driver
+[2026-07-19T06:14:53.447+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO TaskSetManager: Starting task 0.0 in stage 4.0 (TID 3) (46221ded24ea,executor driver, partition 0, NODE_LOCAL, 10284 bytes)
+[2026-07-19T06:14:53.449+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO Executor: Running task 0.0 in stage 4.0 (TID 3)
+[2026-07-19T06:14:53.451+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO TaskSetManager: Finished task 0.0 in stage 3.0 (TID 2) in 208 ms on 46221ded24ea (executor driver) (1/1)
+[2026-07-19T06:14:53.453+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO TaskSchedulerImpl: Removed TaskSet 3.0 whose tasks have all completed, from pool
+[2026-07-19T06:14:53.454+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: ResultStage 3 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 233 ms
+[2026-07-19T06:14:53.456+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: Job 2 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-07-19T06:14:53.459+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO TaskSchedulerImpl: Canceling stage 3
+[2026-07-19T06:14:53.461+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO TaskSchedulerImpl: Killing all running tasks in stage 3: Stage finished
+[2026-07-19T06:14:53.464+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: Job 2 finished: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768, took 287.350744 ms
+[2026-07-19T06:14:53.467+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO ShuffleBlockFetcherIterator: Getting 1 (11.9 KiB) non-empty blocks including 1 (11.9 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-07-19T06:14:53.469+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-07-19T06:14:53.483+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO CodeGenerator: Code generated in 14.872391 ms
+[2026-07-19T06:14:53.490+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO CodeGenerator: Code generated in 10.232312 ms
+[2026-07-19T06:14:53.495+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 1026.1 KiB, free 1565.7 MiB)
+[2026-07-19T06:14:53.500+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 9.7 KiB, free 1565.7 MiB)
+[2026-07-19T06:14:53.502+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO SparkContext: Created broadcast 4 from $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+[2026-07-19T06:14:53.519+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO Executor: Finished task 0.0 in stage 4.0 (TID 3). 13501 bytes result sent to driver
+[2026-07-19T06:14:53.522+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO TaskSetManager: Finished task 0.0 in stage 4.0 (TID 3) in 76 ms on 46221ded24ea (executor driver) (1/1)
+[2026-07-19T06:14:53.524+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO TaskSchedulerImpl: Removed TaskSet 4.0 whose tasks have all completed, from pool
+[2026-07-19T06:14:53.525+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: ResultStage 4 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 276 ms
+[2026-07-19T06:14:53.527+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: Job 3 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-07-19T06:14:53.529+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO TaskSchedulerImpl: Canceling stage 4
+[2026-07-19T06:14:53.530+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO TaskSchedulerImpl: Killing all running tasks in stage 4: Stage finished
+[2026-07-19T06:14:53.531+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO DAGScheduler: Job 3 finished: $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768, took 332.755413 ms
+[2026-07-19T06:14:53.533+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 1026.1 KiB, free 1596.7 MiB)
+[2026-07-19T06:14:53.537+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 9.7 KiB, free 1596.7 MiB)
+[2026-07-19T06:14:53.541+0000] {docker.py:438} INFO - 26/07/19 06:14:53 INFO SparkContext: Created broadcast 5 from $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768
+[2026-07-19T06:15:06.963+0000] {docker.py:438} INFO - 26/07/19 06:15:06 INFO JDBCRDD: closed connection
+[2026-07-19T06:15:12.485+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO Executor: Finished task 0.0 in stage 0.0 (TID 0). 2503 bytes result sent to driver
+[2026-07-19T06:15:12.488+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 20249 ms on 46221ded24ea (executor driver) (1/1)
+[2026-07-19T06:15:12.490+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO TaskSchedulerImpl: Removed TaskSet 0.0 whose tasks have all completed, from pool
+[2026-07-19T06:15:12.492+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO DAGScheduler: ShuffleMapStage 0 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 20396 ms
+[2026-07-19T06:15:12.495+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO DAGScheduler: looking for newly runnable stages
+[2026-07-19T06:15:12.497+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO DAGScheduler: running: HashSet()
+[2026-07-19T06:15:12.498+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO DAGScheduler: waiting: HashSet()
+[2026-07-19T06:15:12.502+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO DAGScheduler: failed: HashSet()
+[2026-07-19T06:15:12.511+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO ShufflePartitionsUtil: For shuffle(1, advisory target size: 67108864, actual target size 25662008, minimum partition size: 1048576
+[2026-07-19T06:15:12.677+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO CodeGenerator: Code generated in 52.465292 ms
+[2026-07-19T06:15:12.762+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO SparkContext: Starting job: save at NativeMethodAccessorImpl.java:0
+[2026-07-19T06:15:12.763+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO DAGScheduler: Got job 4 (save at NativeMethodAccessorImpl.java:0) with 8 output partitions
+[2026-07-19T06:15:12.766+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO DAGScheduler: Final stage: ResultStage 6 (save at NativeMethodAccessorImpl.java:0)
+[2026-07-19T06:15:12.767+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 5)
+[2026-07-19T06:15:12.769+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO DAGScheduler: Missing parents: List()
+[2026-07-19T06:15:12.770+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO DAGScheduler: Submitting ResultStage 6 (MapPartitionsRDD[20] at save at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-07-19T06:15:12.775+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 152.6 KiB, free 1660.9 MiB)
+[2026-07-19T06:15:12.782+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 52.9 KiB, free 1660.9 MiB)
+[2026-07-19T06:15:12.788+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO SparkContext: Created broadcast 6 from broadcast at DAGScheduler.scala:1676
+[2026-07-19T06:15:12.790+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO DAGScheduler: Submitting 8 missing tasks from ResultStage 6 (MapPartitionsRDD[20] at save at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7))
+[2026-07-19T06:15:12.797+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO TaskSchedulerImpl: Adding task set 6.0 with 8 tasks resource profile 0
+[2026-07-19T06:15:12.800+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO TaskSetManager: Starting task 0.0 in stage 6.0 (TID 4) (46221ded24ea,executor driver, partition 0, NODE_LOCAL, 10284 bytes)
+[2026-07-19T06:15:12.801+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO TaskSetManager: Starting task 1.0 in stage 6.0 (TID 5) (46221ded24ea,executor driver, partition 1, NODE_LOCAL, 10284 bytes)
+[2026-07-19T06:15:12.803+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO Executor: Running task 0.0 in stage 6.0 (TID 4)
+[2026-07-19T06:15:12.804+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO Executor: Running task 1.0 in stage 6.0 (TID 5)
+[2026-07-19T06:15:12.843+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO ShuffleBlockFetcherIterator: Getting 1 (24.5 MiB) non-empty blocks including 1 (24.5 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-07-19T06:15:12.845+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO ShuffleBlockFetcherIterator: Getting 1 (24.5 MiB) non-empty blocks including 1 (24.5 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-07-19T06:15:12.846+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-07-19T06:15:12.849+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-07-19T06:15:12.880+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO CodeGenerator: Code generated in 37.658104 ms
+[2026-07-19T06:15:12.923+0000] {docker.py:438} INFO - 26/07/19 06:15:12 INFO CodeGenerator: Code generated in 17.512325 ms
+[2026-07-19T06:15:27.210+0000] {docker.py:438} INFO - 26/07/19 06:15:27 INFO Executor: Finished task 0.0 in stage 6.0 (TID 4). 7220 bytes result sent to driver
+[2026-07-19T06:15:27.217+0000] {docker.py:438} INFO - 26/07/19 06:15:27 INFO TaskSetManager: Starting task 2.0 in stage 6.0 (TID 6) (46221ded24ea,executor driver, partition 2, NODE_LOCAL, 10284 bytes)
+[2026-07-19T06:15:27.218+0000] {docker.py:438} INFO - 26/07/19 06:15:27 INFO Executor: Running task 2.0 in stage 6.0 (TID 6)
+[2026-07-19T06:15:27.220+0000] {docker.py:438} INFO - 26/07/19 06:15:27 INFO TaskSetManager: Finished task 0.0 in stage 6.0 (TID 4) in 14422 ms on 46221ded24ea (executor driver) (1/8)
+[2026-07-19T06:15:27.224+0000] {docker.py:438} INFO - 26/07/19 06:15:27 INFO ShuffleBlockFetcherIterator: Getting 1 (24.5 MiB) non-empty blocks including 1 (24.5 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-07-19T06:15:27.227+0000] {docker.py:438} INFO - 26/07/19 06:15:27 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-07-19T06:15:27.306+0000] {docker.py:438} INFO - 26/07/19 06:15:27 INFO Executor: Finished task 1.0 in stage 6.0 (TID 5). 7220 bytes result sent to driver
+[2026-07-19T06:15:27.308+0000] {docker.py:438} INFO - 26/07/19 06:15:27 INFO TaskSetManager: Starting task 3.0 in stage 6.0 (TID 7) (46221ded24ea,executor driver, partition 3, NODE_LOCAL, 10284 bytes)
+[2026-07-19T06:15:27.309+0000] {docker.py:438} INFO - 26/07/19 06:15:27 INFO Executor: Running task 3.0 in stage 6.0 (TID 7)
+[2026-07-19T06:15:27.315+0000] {docker.py:438} INFO - 26/07/19 06:15:27 INFO TaskSetManager: Finished task 1.0 in stage 6.0 (TID 5) in 14518 ms on 46221ded24ea (executor driver) (2/8)
+[2026-07-19T06:15:27.318+0000] {docker.py:438} INFO - 26/07/19 06:15:27 INFO ShuffleBlockFetcherIterator: Getting 1 (24.5 MiB) non-empty blocks including 1 (24.5 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-07-19T06:15:27.321+0000] {docker.py:438} INFO - 26/07/19 06:15:27 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-07-19T06:15:39.398+0000] {docker.py:438} INFO - 26/07/19 06:15:39 INFO Executor: Finished task 3.0 in stage 6.0 (TID 7). 7177 bytes result sent to driver
+[2026-07-19T06:15:39.400+0000] {docker.py:438} INFO - 26/07/19 06:15:39 INFO TaskSetManager: Starting task 4.0 in stage 6.0 (TID 8) (46221ded24ea,executor driver, partition 4, NODE_LOCAL, 10284 bytes)
+[2026-07-19T06:15:39.401+0000] {docker.py:438} INFO - 26/07/19 06:15:39 INFO Executor: Running task 4.0 in stage 6.0 (TID 8)
+[2026-07-19T06:15:39.404+0000] {docker.py:438} INFO - 26/07/19 06:15:39 INFO TaskSetManager: Finished task 3.0 in stage 6.0 (TID 7) in 12092 ms on 46221ded24ea (executor driver) (3/8)
+[2026-07-19T06:15:39.412+0000] {docker.py:438} INFO - 26/07/19 06:15:39 INFO ShuffleBlockFetcherIterator: Getting 1 (24.5 MiB) non-empty blocks including 1 (24.5 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-07-19T06:15:39.413+0000] {docker.py:438} INFO - 26/07/19 06:15:39 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+[2026-07-19T06:15:39.480+0000] {docker.py:438} INFO - 26/07/19 06:15:39 INFO Executor: Finished task 2.0 in stage 6.0 (TID 6). 7177 bytes result sent to driver
+[2026-07-19T06:15:39.482+0000] {docker.py:438} INFO - 26/07/19 06:15:39 INFO TaskSetManager: Starting task 5.0 in stage 6.0 (TID 9) (46221ded24ea,executor driver, partition 5, NODE_LOCAL, 10284 bytes)
+[2026-07-19T06:15:39.483+0000] {docker.py:438} INFO - 26/07/19 06:15:39 INFO Executor: Running task 5.0 in stage 6.0 (TID 9)
+[2026-07-19T06:15:39.486+0000] {docker.py:438} INFO - 26/07/19 06:15:39 INFO TaskSetManager: Finished task 2.0 in stage 6.0 (TID 6) in 12273 ms on 46221ded24ea (executor driver) (4/8)
+[2026-07-19T06:15:39.500+0000] {docker.py:438} INFO - 26/07/19 06:15:39 INFO ShuffleBlockFetcherIterator: Getting 1 (24.5 MiB) non-empty blocks including 1 (24.5 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-07-19T06:15:39.503+0000] {docker.py:438} INFO - 26/07/19 06:15:39 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-07-19T06:15:48.981+0000] {docker.py:438} INFO - 26/07/19 06:15:48 INFO Executor: Finished task 4.0 in stage 6.0 (TID 8). 7177 bytes result sent to driver
+[2026-07-19T06:15:48.984+0000] {docker.py:438} INFO - 26/07/19 06:15:48 INFO TaskSetManager: Starting task 6.0 in stage 6.0 (TID 10) (46221ded24ea,executor driver, partition 6, NODE_LOCAL, 10284 bytes)
+[2026-07-19T06:15:48.986+0000] {docker.py:438} INFO - 26/07/19 06:15:48 INFO TaskSetManager: Finished task 4.0 in stage 6.0 (TID 8) in 9585 ms on 46221ded24ea (executor driver) (5/8)
+[2026-07-19T06:15:48.988+0000] {docker.py:438} INFO - 26/07/19 06:15:48 INFO Executor: Running task 6.0 in stage 6.0 (TID 10)
+[2026-07-19T06:15:48.992+0000] {docker.py:438} INFO - 26/07/19 06:15:48 INFO ShuffleBlockFetcherIterator: Getting 1 (24.5 MiB) non-empty blocks including 1 (24.5 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-07-19T06:15:48.994+0000] {docker.py:438} INFO - 26/07/19 06:15:48 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-07-19T06:15:49.018+0000] {docker.py:438} INFO - 26/07/19 06:15:49 INFO Executor: Finished task 5.0 in stage 6.0 (TID 9). 7177 bytes result sent to driver
+[2026-07-19T06:15:49.022+0000] {docker.py:438} INFO - 26/07/19 06:15:49 INFO TaskSetManager: Starting task 7.0 in stage 6.0 (TID 11) (46221ded24ea,executor driver, partition 7, NODE_LOCAL, 10284 bytes)
+[2026-07-19T06:15:49.024+0000] {docker.py:438} INFO - 26/07/19 06:15:49 INFO TaskSetManager: Finished task 5.0 in stage 6.0 (TID 9) in 9540 ms on 46221ded24ea (executor driver) (6/8)
+[2026-07-19T06:15:49.025+0000] {docker.py:438} INFO - 26/07/19 06:15:49 INFO Executor: Running task 7.0 in stage 6.0 (TID 11)
+[2026-07-19T06:15:49.030+0000] {docker.py:438} INFO - 26/07/19 06:15:49 INFO ShuffleBlockFetcherIterator: Getting 1 (24.5 MiB) non-empty blocks including 1 (24.5 MiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-07-19T06:15:49.032+0000] {docker.py:438} INFO - 26/07/19 06:15:49 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-07-19T06:15:58.698+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO Executor: Finished task 7.0 in stage 6.0 (TID 11). 7177 bytes result sent to driver
+[2026-07-19T06:15:58.702+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO TaskSetManager: Finished task 7.0 in stage 6.0 (TID 11) in 9681 ms on 46221ded24ea (executor driver) (7/8)
+[2026-07-19T06:15:58.719+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO Executor: Finished task 6.0 in stage 6.0 (TID 10). 7177 bytes result sent to driver
+[2026-07-19T06:15:58.721+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO TaskSetManager: Finished task 6.0 in stage 6.0 (TID 10) in 9737 ms on 46221ded24ea (executor driver) (8/8)
+[2026-07-19T06:15:58.724+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO TaskSchedulerImpl: Removed TaskSet 6.0 whose tasks have all completed, from pool
+[2026-07-19T06:15:58.725+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: ResultStage 6 (save at NativeMethodAccessorImpl.java:0) finished in 45955 ms
+[2026-07-19T06:15:58.726+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: Job 4 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-07-19T06:15:58.728+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO TaskSchedulerImpl: Canceling stage 6
+[2026-07-19T06:15:58.730+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO TaskSchedulerImpl: Killing all running tasks in stage 6: Stage finished
+[2026-07-19T06:15:58.732+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: Job 4 finished: save at NativeMethodAccessorImpl.java:0, took 45962.766369 ms
+[2026-07-19T06:15:58.846+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO CodeGenerator: Code generated in 14.200188 ms
+[2026-07-19T06:15:58.853+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: Registering RDD 24 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) as input to shuffle 2
+[2026-07-19T06:15:58.857+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: Got map stage job 5 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) with 1 output partitions
+[2026-07-19T06:15:58.859+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: Final stage: ShuffleMapStage 7 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768)
+[2026-07-19T06:15:58.863+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: Parents of final stage: List()
+[2026-07-19T06:15:58.865+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: Missing parents: List()
+[2026-07-19T06:15:58.867+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: Submitting ShuffleMapStage 7 (MapPartitionsRDD[24] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768), which has no missing parents
+[2026-07-19T06:15:58.870+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 27.3 KiB, free 1660.9 MiB)
+[2026-07-19T06:15:58.872+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 12.5 KiB, free 1660.9 MiB)
+[2026-07-19T06:15:58.874+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO SparkContext: Created broadcast 7 from broadcast at DAGScheduler.scala:1676
+[2026-07-19T06:15:58.878+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 7 (MapPartitionsRDD[24] at $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) (first 15 tasks are for partitions Vector(0))
+[2026-07-19T06:15:58.883+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO TaskSchedulerImpl: Adding task set 7.0 with 1 tasks resource profile 0
+[2026-07-19T06:15:58.884+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO TaskSetManager: Starting task 0.0 in stage 7.0 (TID 12) (46221ded24ea,executor driver, partition 0, PROCESS_LOCAL, 10119 bytes)
+[2026-07-19T06:15:58.886+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO Executor: Running task 0.0 in stage 7.0 (TID 12)
+[2026-07-19T06:15:58.910+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO CodeGenerator: Code generated in 12.373096 ms
+[2026-07-19T06:15:58.917+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO JDBCRDD: closed connection
+[2026-07-19T06:15:58.938+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO Executor: Finished task 0.0 in stage 7.0 (TID 12). 2192 bytes result sent to driver
+[2026-07-19T06:15:58.940+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO TaskSetManager: Finished task 0.0 in stage 7.0 (TID 12) in 75 ms on 46221ded24ea (executor driver) (1/1)
+[2026-07-19T06:15:58.941+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO TaskSchedulerImpl: Removed TaskSet 7.0 whose tasks have all completed, from pool 
+[2026-07-19T06:15:58.943+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: ShuffleMapStage 7 ($anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768) finished in 87 ms
+[2026-07-19T06:15:58.946+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: looking for newly runnable stages
+[2026-07-19T06:15:58.948+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: running: HashSet()
+[2026-07-19T06:15:58.951+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: waiting: HashSet()
+[2026-07-19T06:15:58.954+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: failed: HashSet()
+[2026-07-19T06:15:58.955+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO ShufflePartitionsUtil: For shuffle(2, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+[2026-07-19T06:15:58.963+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO CodeGenerator: Code generated in 7.939269 ms
+[2026-07-19T06:15:58.987+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO SparkContext: Starting job: save at NativeMethodAccessorImpl.java:0
+[2026-07-19T06:15:58.989+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: Got job 6 (save at NativeMethodAccessorImpl.java:0) with 1 output partitions
+[2026-07-19T06:15:58.991+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: Final stage: ResultStage 9 (save at NativeMethodAccessorImpl.java:0)
+[2026-07-19T06:15:58.992+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 8)
+[2026-07-19T06:15:58.994+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: Missing parents: List()
+[2026-07-19T06:15:58.996+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: Submitting ResultStage 9 (MapPartitionsRDD[30] at save at NativeMethodAccessorImpl.java:0), which has no missing parents
+[2026-07-19T06:15:58.997+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO MemoryStore: Block broadcast_8 stored as values in memory (estimated size 44.7 KiB, free 1660.9 MiB)
+[2026-07-19T06:15:58.999+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO MemoryStore: Block broadcast_8_piece0 stored as bytes in memory (estimated size 19.1 KiB, free 1660.9 MiB)
+[2026-07-19T06:15:59.001+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO SparkContext: Created broadcast 8 from broadcast at DAGScheduler.scala:1676
+[2026-07-19T06:15:59.003+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 9 (MapPartitionsRDD[30] at save at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+[2026-07-19T06:15:59.004+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO TaskSchedulerImpl: Adding task set 9.0 with 1 tasks resource profile 0
+[2026-07-19T06:15:59.005+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO TaskSetManager: Starting task 0.0 in stage 9.0 (TID 13) (46221ded24ea,executor driver, partition 0, NODE_LOCAL, 10284 bytes)
+[2026-07-19T06:15:59.008+0000] {docker.py:438} INFO - 26/07/19 06:15:58 INFO Executor: Running task 0.0 in stage 9.0 (TID 13)
+[2026-07-19T06:15:59.010+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO ShuffleBlockFetcherIterator: Getting 8 (11.9 KiB) non-empty blocks including 8 (11.9 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+[2026-07-19T06:15:59.011+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+[2026-07-19T06:15:59.012+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO CodeGenerator: Code generated in 5.86522 ms
+[2026-07-19T06:15:59.036+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO CodeGenerator: Code generated in 8.240293 ms
+[2026-07-19T06:15:59.233+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO Executor: Finished task 0.0 in stage 9.0 (TID 13). 4295 bytes result sent to driver
+[2026-07-19T06:15:59.234+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO TaskSetManager: Finished task 0.0 in stage 9.0 (TID 13) in 235 ms on 46221ded24ea (executor driver) (1/1)
+[2026-07-19T06:15:59.237+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO TaskSchedulerImpl: Removed TaskSet 9.0 whose tasks have all completed, from pool
+[2026-07-19T06:15:59.239+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO DAGScheduler: ResultStage 9 (save at NativeMethodAccessorImpl.java:0) finished in 243 ms
+[2026-07-19T06:15:59.241+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO DAGScheduler: Job 6 is finished. Cancelling potential speculative or zombie tasks for this job
+[2026-07-19T06:15:59.242+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO TaskSchedulerImpl: Canceling stage 9
+[2026-07-19T06:15:59.245+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO TaskSchedulerImpl: Killing all running tasks in stage 9: Stage finished
+[2026-07-19T06:15:59.246+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO DAGScheduler: Job 6 finished: save at NativeMethodAccessorImpl.java:0, took 247.460714 ms
+[2026-07-19T06:15:59.249+0000] {docker.py:438} INFO - Silver transformation completed successfully
+[2026-07-19T06:15:59.420+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO SparkContext: SparkContext is stopping with exitCode 0 from stop at NativeMethodAccessorImpl.java:0.
+[2026-07-19T06:15:59.456+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO SparkUI: Stopped Spark web UI at http://46221ded24ea:4040
+[2026-07-19T06:15:59.496+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+[2026-07-19T06:15:59.540+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO MemoryStore: MemoryStore cleared
+[2026-07-19T06:15:59.543+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO BlockManager: BlockManager stopped
+[2026-07-19T06:15:59.547+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO BlockManagerMaster: BlockManagerMaster stopped
+[2026-07-19T06:15:59.558+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+[2026-07-19T06:15:59.566+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO SparkContext: Successfully stopped SparkContext
+[2026-07-19T06:15:59.756+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO ShutdownHookManager: Shutdown hook called
+[2026-07-19T06:15:59.759+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO ShutdownHookManager: Deleting directory /tmp/spark-4663c814-1e18-40b8-b56c-050b216cfc0e/pyspark-2b91eb97-bdad-48a4-a26f-2f97ec81b7a1
+[2026-07-19T06:15:59.760+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO ShutdownHookManager: Deleting directory /tmp/artifacts-c7c1bb9b-f3a2-4db1-aa8b-b298d167d082
+[2026-07-19T06:15:59.763+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO ShutdownHookManager: Deleting directory /tmp/spark-db204be0-16ea-4229-b82d-f5432adf543e
+[2026-07-19T06:15:59.766+0000] {docker.py:438} INFO - 26/07/19 06:15:59 INFO ShutdownHookManager: Deleting directory /tmp/spark-4663c814-1e18-40b8-b56c-050b216cfc0e
+[2026-07-19T06:16:00.217+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-07-19T06:16:00.219+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=taxi_data_pipeline, task_id=transform_to_silver, run_id=docker_startup_20260719_061238, execution_date=20260719T061242, start_date=20260719T061438, end_date=20260719T061600
+[2026-07-19T06:16:00.270+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-07-19T06:16:00.304+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-07-19T06:16:00.310+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
